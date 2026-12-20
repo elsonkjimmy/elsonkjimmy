@@ -1,0 +1,97 @@
+{
+  "login": "elsonkjimmy",
+  "name": "EL SONK JIMMY (Jimmy Mafo)",
+  "bio": "Fullstack Developer & Mobile Builder | React, React Native, Flutter, Python | AI & Climate Tech Enthusiast | Building products that matter",
+  "updated_at": "2026-12-20 08:01 UTC",
+  "stats": {
+    "public_repos": 43,
+    "total_repos": 62,
+    "stars": 10,
+    "forks": 3,
+    "followers": 14,
+    "following": 14,
+    "contributions": 846,
+    "commits": 470,
+    "prs": 31,
+    "issues": 7,
+    "restricted_contributions": 318
+  },
+  "top_languages": [
+    {
+      "name": "HTML",
+      "percent": 31.3,
+      "color": "#e34c26"
+    },
+    {
+      "name": "TypeScript",
+      "percent": 26.8,
+      "color": "#3178c6"
+    },
+    {
+      "name": "Blade",
+      "percent": 7.6,
+      "color": "#f7523f"
+    },
+    {
+      "name": "JavaScript",
+      "percent": 6.8,
+      "color": "#f1e05a"
+    },
+    {
+      "name": "Java",
+      "percent": 5.5,
+      "color": "#b07219"
+    },
+    {
+      "name": "PHP",
+      "percent": 4.9,
+      "color": "#4F5D95"
+    }
+  ],
+  "featured_repos": [
+    {
+      "name": "obsidian-cours",
+      "description": "Interactive course vault and structured study hub published directly from Obsidian.",
+      "stars": 2,
+      "forks": 1,
+      "language": "HTML",
+      "color": "#e34c26",
+      "url": "https://github.com/elsonkjimmy/obsidian-cours",
+      "created_at": "2026-05-31T22:23:39Z",
+      "pushed_at": "2026-12-17T09:56:23Z"
+    },
+    {
+      "name": "TP8",
+      "description": "Fullstack Laravel & Blade web application built with structured MVC architecture.",
+      "stars": 2,
+      "forks": 0,
+      "language": "Blade",
+      "color": "#f7523f",
+      "url": "https://github.com/elsonkjimmy/TP8",
+      "created_at": "2025-12-29T10:56:55Z",
+      "pushed_at": "2026-01-29T18:16:28Z"
+    },
+    {
+      "name": "cepojt-nfc-p2p",
+      "description": "Offline-first mobile payment system powered by NFC peer-to-peer transfers.",
+      "stars": 1,
+      "forks": 0,
+      "language": "Dart",
+      "color": "#00B4AB",
+      "url": "https://github.com/elsonkjimmy/cepojt-nfc-p2p",
+      "created_at": "2026-06-10T11:18:02Z",
+      "pushed_at": "2026-07-01T19:24:13Z"
+    },
+    {
+      "name": "g4-wifi-manager",
+      "description": "Android utility app for smart Wi-Fi diagnostics and network management.",
+      "stars": 1,
+      "forks": 1,
+      "language": "Java",
+      "color": "#b07219",
+      "url": "https://github.com/elsonkjimmy/g4-wifi-manager",
+      "created_at": "2026-06-09T10:21:34Z",
+      "pushed_at": "2026-06-15T18:14:03Z"
+    }
+  ]
+}
