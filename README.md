@@ -1,21 +1,16 @@
 <p align="center">
-  <sub><strong>LIVING IDENTITY · ELSONKJIMMY · LIVE</strong></sub>
-</p>
-
-<p align="center">
   <img src="./assets/hero-identity.svg" alt="elsonkjimmy — Living Identity Animated Profile Card" width="100%" />
 </p>
 
 <p align="center">
-  <strong>Fullstack Developer & Mobile Builder</strong> · <em>on the public internet</em><br />
-  <sub>Fullstack Developer & Mobile Builder | React, React Native, Flutter, Python | AI & Climate Tech Enthusiast | Building products that matter</sub>
+  <a href="https://lunava.me/elsonkjimmy/"><img src="https://img.shields.io/badge/Portfolio-080a10?style=flat-square&amp;labelColor=080a10&amp;color=0c0f18&amp;logoColor=00d8d6" alt="Portfolio" /></a>
+  <a href="https://www.linkedin.com/in/jimmy-d-9638a1329"><img src="https://img.shields.io/badge/LinkedIn-080a10?style=flat-square&amp;labelColor=080a10&amp;color=0c0f18&amp;logoColor=38bdf8" alt="LinkedIn" /></a>
+  <a href="https://x.com/jimmy_sonk28624"><img src="https://img.shields.io/badge/X%20%2F%20Twitter-080a10?style=flat-square&amp;labelColor=080a10&amp;color=0c0f18&amp;logoColor=eef2f7" alt="X / Twitter" /></a>
+  <a href="https://www.instagram.com/jimm.ytresor"><img src="https://img.shields.io/badge/Instagram-080a10?style=flat-square&amp;labelColor=080a10&amp;color=0c0f18&amp;logoColor=ff5442" alt="Instagram" /></a>
+  <a href="mailto:elsonkjimmy@gmail.com"><img src="https://img.shields.io/badge/Email-080a10?style=flat-square&amp;labelColor=080a10&amp;color=0c0f18&amp;logoColor=f5a623" alt="Email" /></a>
 </p>
 
-<p align="center">
-  [Portfolio](https://lunava.me/elsonkjimmy/) · [LinkedIn](https://www.linkedin.com/in/jimmy-d-9638a1329) · [X / Twitter](https://x.com/jimmy_sonk28624) · [Instagram](https://www.instagram.com/jimm.ytresor) · [Email](mailto:elsonkjimmy@gmail.com)
-</p>
-
----
+<br />
 
 <p align="center">
   <img src="./assets/project-constellation.svg" alt="Project Constellation — A universe of work" width="100%" />
@@ -25,31 +20,31 @@
   <img src="./assets/project-launch-sequence.svg" alt="Project Launch Sequence — Where the work went next" width="100%" />
 </p>
 
-### Featured Repositories
+<br />
 
-| [obsidian-cours](https://github.com/elsonkjimmy/obsidian-cours) | [TP8](https://github.com/elsonkjimmy/TP8) | [cepojt-nfc-p2p](https://github.com/elsonkjimmy/cepojt-nfc-p2p) | [g4-wifi-manager](https://github.com/elsonkjimmy/g4-wifi-manager) |
-| :--- | :--- | :--- | :--- |
-| Interactive course vault and structured study hub published directly from Obsidian. | Fullstack Laravel & Blade web application built with structured MVC architecture. | Offline-first mobile payment system powered by NFC peer-to-peer transfers. | Android utility app for smart Wi-Fi diagnostics and network management. |
-| **HTML** · ⭐ 2 | **Blade** · ⭐ 2 | **Dart** · ⭐ 1 | **Java** · ⭐ 1 |
+<p align="center">
+  <img src="./assets/featured-repos.svg" alt="Featured Repositories" width="100%" />
+</p>
+<p align="center">
+  <sub><a href="https://github.com/elsonkjimmy/obsidian-cours"><strong>obsidian-cours</strong></a> &nbsp;&middot;&nbsp; <a href="https://github.com/elsonkjimmy/TP8"><strong>TP8</strong></a> &nbsp;&middot;&nbsp; <a href="https://github.com/elsonkjimmy/cepojt-nfc-p2p"><strong>cepojt-nfc-p2p</strong></a> &nbsp;&middot;&nbsp; <a href="https://github.com/elsonkjimmy/g4-wifi-manager"><strong>g4-wifi-manager</strong></a></sub>
+</p>
 
----
+<br />
 
-### Flagship Highlights
+<p align="center">
+  <img src="./assets/flagship-highlights.svg" alt="Flagship Highlights" width="100%" />
+</p>
+<p align="center">
+  <sub><a href="https://airwatch-cameroun.vercel.app"><strong>AirWatch Cameroun</strong></a> &nbsp;&middot;&nbsp; <a href="https://prune-vision.vercel.app"><strong>PruneVision</strong></a> &nbsp;&middot;&nbsp; <a href="https://github.com/elsonkjimmy/Dress-Up"><strong>Dress-Up</strong></a> &nbsp;&middot;&nbsp; <a href="https://github.com/elsonkjimmy/evaltrack"><strong>EvalTrack</strong></a></sub>
+</p>
 
-| Project | Focus | Summary | Links |
-| :--- | :--- | :--- | :--- |
-| **AirWatch Cameroun** | `Hackathon Winner · IndabaX 2026` | AI air quality monitoring covering 42 Cameroon cities with XGBoost & Scikit-learn. | [Code](https://github.com/elsonkjimmy/airwatch-cameroun) · [Live](https://airwatch-cameroun.vercel.app) |
-| **PruneVision** | `AgTech · Computer Vision` | Agriculture-focused vision application for crop inspection and quality assessment. | [Code](https://github.com/elsonkjimmy/PruneVision) · [Live](https://prune-vision.vercel.app) |
-| **Dress-Up** | `Fashion Tech · Mobile-First` | Interactive style recommendation platform bridging design and engineering. | [Code](https://github.com/elsonkjimmy/Dress-Up) |
-| **EvalTrack** | `Productivity · Evaluation` | Structured evaluation tracking system for projects and cohorts. | [Code](https://github.com/elsonkjimmy/evaltrack) |
+<br />
 
----
+<p align="center">
+  <img src="./assets/telemetry-languages.svg" alt="Live Telemetry and Languages" width="100%" />
+</p>
 
-### Live Telemetry & Languages
-
-- **Top languages (public repos):** `HTML 31.3%`, `TypeScript 26.8%`, `Blade 7.6%`, `JavaScript 6.8%`, `Java 5.5%`
-- **Annual activity:** **857** contributions (481 commits · 31 PRs · 7 issues)
-- **Focus:** Climate Smart Agriculture · Offline-First Mobile (NFC) · Fashion Tech · AI for emerging markets
+<br />
 
 <p align="center">
   <picture>
@@ -59,8 +54,6 @@
   </picture>
 </p>
 
----
-
 <p align="center">
-  <sub>Auto-generated daily via GitHub Actions · Self-hosted animated SVGs · Last sync: <code>2026-12-20 08:09 UTC</code></sub>
+  <sub>Auto-synced daily via GitHub Actions &middot; 100% self-hosted animated SVGs &middot; Last update: <code>2026-12-20 08:01 UTC</code></sub>
 </p>
