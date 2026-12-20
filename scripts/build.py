@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 
 from fetch_data import fetch_and_save
+from generate_cards import generate_all as generate_cards
 from generate_constellation import generate as generate_constellation
 from generate_hero import generate as generate_hero
 from generate_readme import generate as generate_readme
@@ -22,6 +23,7 @@ def main() -> None:
     generate_hero()
     generate_constellation()
     generate_timeline()
+    generate_cards()
     generate_readme()
     print("[done] All Living Identity assets and README generated cleanly.")
 

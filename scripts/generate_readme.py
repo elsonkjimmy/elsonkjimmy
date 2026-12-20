@@ -1,70 +1,63 @@
-"""Generate README.md tying together the animated Living Identity SVG suite."""
+"""Generate README.md tying together the animated Living Identity SVG suite (no raw markdown tables)."""
 
 from __future__ import annotations
 
 from pathlib import Path
 
-from config import (
-    BIO_LINE,
-    FLAGSHIP_HIGHLIGHTS,
-    GITHUB_USERNAME,
-    ROLE_LINE,
-    SOCIAL_LINKS,
-)
+from config import FLAGSHIP_HIGHLIGHTS, GITHUB_USERNAME, SOCIAL_LINKS
 from fetch_data import load_profile_data
 
 README_PATH = Path(__file__).resolve().parent.parent / "README.md"
 
 
-def _build_featured_table(repos: list[dict]) -> str:
-    if not repos:
-        return ""
-    header = "| " + " | ".join(f"[{r['name']}]({r['url']})" for r in repos) + " |"
-    sep = "| " + " | ".join(":---" for _ in repos) + " |"
-    descs = "| " + " | ".join(r["description"] for r in repos) + " |"
-    meta = "| " + " | ".join(f"**{r['language']}** · ⭐ {r['stars']}" for r in repos) + " |"
-    return "\n".join([header, sep, descs, meta])
+def _build_social_badges() -> str:
+    """Render sleek dark obsidian pill links using valid HTML anchor + shields.io badges."""
+    colors = {
+        "Portfolio": "00d8d6",
+        "LinkedIn": "38bdf8",
+        "X / Twitter": "eef2f7",
+        "Instagram": "ff5442",
+        "Email": "f5a623",
+    }
+    pills = []
+    for label, url in SOCIAL_LINKS:
+        encoded = label.replace(" ", "%20").replace("/", "%2F")
+        accent = colors.get(label, "00d8d6")
+        pills.append(
+            f'<a href="{url}">'
+            f'<img src="https://img.shields.io/badge/{encoded}-080a10?style=flat-square&amp;labelColor=080a10&amp;color=0c0f18&amp;logoColor={accent}" alt="{label}" />'
+            f"</a>"
+        )
+    return "\n  ".join(pills)
 
 
-def _build_flagship_table() -> str:
-    rows = [
-        "| Project | Focus | Summary | Links |",
-        "| :--- | :--- | :--- | :--- |",
-    ]
-    for item in FLAGSHIP_HIGHLIGHTS:
-        repo_url = f"https://github.com/{GITHUB_USERNAME}/{item['repo']}"
-        links = f"[Code]({repo_url})"
-        if item.get("demo"):
-            links += f" · [Live]({item['demo']})"
-        rows.append(f"| **{item['name']}** | `{item['badge']}` | {item['summary']} | {links} |")
-    return "\n".join(rows)
+def _build_quick_links_row(repos: list[dict]) -> str:
+    """Clean centered HTML row of clickable repo links (never breaks inside <p>)."""
+    links = [f'<a href="{r["url"]}"><strong>{r["name"]}</strong></a>' for r in repos]
+    return " &nbsp;&middot;&nbsp; ".join(links)
+
+
+def _build_flagship_links_row() -> str:
+    links = []
+    for item in FLAGSHIP_HIGHLIGHTS[:4]:
+        url = item.get("demo") or f"https://github.com/{GITHUB_USERNAME}/{item['repo']}"
+        links.append(f'<a href="{url}"><strong>{item["name"]}</strong></a>')
+    return " &nbsp;&middot;&nbsp; ".join(links)
 
 
 def generate() -> Path:
     data = load_profile_data()
-    stats = data["stats"]
     repos = data.get("featured_repos", [])[:4]
-    top_langs = ", ".join(f"`{l['name']} {l['percent']}%`" for l in data.get("top_languages", [])[:5])
-    socials = " · ".join(f"[{label}]({url})" for label, url in SOCIAL_LINKS)
 
     content = f"""<p align="center">
-  <sub><strong>LIVING IDENTITY · {GITHUB_USERNAME.upper()} · LIVE</strong></sub>
-</p>
-
-<p align="center">
   <img src="./assets/hero-identity.svg" alt="{GITHUB_USERNAME} — Living Identity Animated Profile Card" width="100%" />
 </p>
 
 <p align="center">
-  <strong>{ROLE_LINE}</strong> · <em>on the public internet</em><br />
-  <sub>{BIO_LINE}</sub>
+  {_build_social_badges()}
 </p>
 
-<p align="center">
-  {socials}
-</p>
-
----
+<br />
 
 <p align="center">
   <img src="./assets/project-constellation.svg" alt="Project Constellation — A universe of work" width="100%" />
@@ -74,23 +67,31 @@ def generate() -> Path:
   <img src="./assets/project-launch-sequence.svg" alt="Project Launch Sequence — Where the work went next" width="100%" />
 </p>
 
-### Featured Repositories
+<br />
 
-{_build_featured_table(repos)}
+<p align="center">
+  <img src="./assets/featured-repos.svg" alt="Featured Repositories" width="100%" />
+</p>
+<p align="center">
+  <sub>{_build_quick_links_row(repos)}</sub>
+</p>
 
----
+<br />
 
-### Flagship Highlights
+<p align="center">
+  <img src="./assets/flagship-highlights.svg" alt="Flagship Highlights" width="100%" />
+</p>
+<p align="center">
+  <sub>{_build_flagship_links_row()}</sub>
+</p>
 
-{_build_flagship_table()}
+<br />
 
----
+<p align="center">
+  <img src="./assets/telemetry-languages.svg" alt="Live Telemetry and Languages" width="100%" />
+</p>
 
-### Live Telemetry & Languages
-
-- **Top languages (public repos):** {top_langs}
-- **Annual activity:** **{stats['contributions']}** contributions ({stats['commits']} commits · {stats['prs']} PRs · {stats['issues']} issues)
-- **Focus:** Climate Smart Agriculture · Offline-First Mobile (NFC) · Fashion Tech · AI for emerging markets
+<br />
 
 <p align="center">
   <picture>
@@ -100,10 +101,8 @@ def generate() -> Path:
   </picture>
 </p>
 
----
-
 <p align="center">
-  <sub>Auto-generated daily via GitHub Actions · Self-hosted animated SVGs · Last sync: <code>{data['updated_at']}</code></sub>
+  <sub>Auto-synced daily via GitHub Actions &middot; 100% self-hosted animated SVGs &middot; Last update: <code>{data['updated_at']}</code></sub>
 </p>
 """
 
