@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import html
+import json
 import math
 from pathlib import Path
 
@@ -17,111 +18,61 @@ from dot_matrix import render_dot_matrix_text
 from fetch_data import load_profile_data
 
 OUT_PATH = Path(__file__).resolve().parent.parent / "assets" / "hero-identity.svg"
+AVATAR_DOTS_PATH = Path(__file__).resolve().parent.parent / "data" / "avatar_dots.json"
 
 
-def _is_land_like(lat_deg: float, lon_deg: float) -> bool:
-    """Procedural continent-cluster silhouette (Americas, Europe/Africa, Asia) for the dotted globe."""
-    # Africa & Europe (centered prominently)
-    if -35 <= lat_deg <= 36 and -18 <= lon_deg <= 50:
-        if lat_deg < 4 and abs(lon_deg - 24) < (18 + (lat_deg + 35) * 0.2):
-            return True
-        if 4 <= lat_deg <= 36 and -16 <= lon_deg <= 34:
-            return True
-    if 36 <= lat_deg <= 68 and -10 <= lon_deg <= 48:
-        return True
-    # Americas (western hemisphere edge)
-    if -50 <= lat_deg <= 65 and -100 <= lon_deg <= -45:
-        if math.sin((lat_deg + 20) * 0.08) + math.cos(lon_deg * 0.06) > 0.25:
-            return True
-    # Asia & Middle East
-    if 8 <= lat_deg <= 68 and 48 <= lon_deg <= 125:
-        if math.sin(lat_deg * 0.11) + math.cos(lon_deg * 0.07) > -0.35:
-            return True
-    return False
+def _build_avatar_halftone(cx: float, cy: float, radius: float) -> str:
+    """Render the user's real GitHub avatar as a glowing orange & blue halftone dot-matrix portrait."""
+    payload = json.loads(AVATAR_DOTS_PATH.read_text(encoding="utf-8"))
+    grid = float(payload["size"])
+    step = (radius * 2.0) / grid
+    max_r = step * 0.48
+    min_x = cx - radius
+    min_y = cy - radius
 
-
-def _build_dotted_globe(cx: float, cy: float, radius: float) -> str:
-    """Generate an orthographic 3D halftone dotted globe with animated pulsing & orbital rings."""
     dots: list[str] = []
-    # Rotate view slightly to center Europe/Africa/Atlantic like the reference
-    lon_center = math.radians(15.0)
-    lat_tilt = math.radians(14.0)
+    for x, y, strength, tone in payload["dots"]:
+        px = min_x + (x + 0.5) * step
+        py = min_y + (y + 0.5) * step
+        # Boost contrast slightly so the silhouette & face profile pop cleanly
+        boosted = min(1.0, (strength ** 0.85) * 1.12)
+        dot_r = max(0.55, max_r * (0.28 + 0.72 * boosted))
+        opacity = min(0.98, 0.24 + 0.74 * boosted)
+        if tone == 0:
+            # Vibrant orange / coral gradient by brightness
+            color = "#ff8547" if boosted > 0.62 else "#ff5442"
+        else:
+            # Electric cyan / blue gradient by brightness
+            color = "#38d9f5" if boosted > 0.62 else "#00a8e8"
 
-    for lat_deg in range(-78, 82, 6):
-        lat = math.radians(lat_deg)
-        # Scale longitude step by cosine so dots stay evenly spaced near poles
-        step_lon = max(6, int(round(6.5 / max(0.28, math.cos(lat)))))
-        for lon_deg in range(-180, 180, step_lon):
-            lon = math.radians(lon_deg) - lon_center
-            cos_c = math.sin(lat_tilt) * math.sin(lat) + math.cos(lat_tilt) * math.cos(lat) * math.cos(lon)
-            if cos_c < 0.02:
-                continue
+        pulse = ""
+        if boosted > 0.78 and (x + y) % 9 == 0:
+            pulse = ' class="globe-dot-pulse"'
 
-            px = cx + radius * math.cos(lat) * math.sin(lon)
-            py = cy - radius * (
-                math.cos(lat_tilt) * math.sin(lat) - math.sin(lat_tilt) * math.cos(lat) * math.cos(lon)
-            )
-            land = _is_land_like(lat_deg, lon_deg)
-            depth = min(1.0, max(0.0, cos_c))
-
-            if land:
-                # Dual-tone coral + cyan clustering matching the Living Identity globe
-                is_cyan = (lon_deg + lat_deg * 0.6) % 28 < 13 and lat_deg < 40
-                color = THEME["accent_cyan"] if is_cyan else THEME["accent_coral"]
-                r = 1.15 + depth * 1.15
-                opacity = 0.25 + depth * 0.68
-                cls = "globe-dot-pulse" if (abs(lat_deg + lon_deg) % 41 == 0) else ""
-                attr = f' class="{cls}"' if cls else ""
-                dots.append(
-                    f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{r:.2f}" '
-                    f'fill="{color}" fill-opacity="{opacity:.2f}"{attr} />'
-                )
-            elif (lat_deg + lon_deg) % 12 == 0:
-                # Faint ocean wireframe dot
-                dots.append(
-                    f'<circle cx="{px:.1f}" cy="{py:.1f}" r="0.8" '
-                    f'fill="#56637f" fill-opacity="{0.08 + depth * 0.18:.2f}" />'
-                )
-
-    # Highlight Cameroon hub (~4°N, 12°E) with glowing radar ping
-    cam_lat = math.radians(4.0)
-    cam_lon = math.radians(12.0) - lon_center
-    hub_x = cx + radius * math.cos(cam_lat) * math.sin(cam_lon)
-    hub_y = cy - radius * (
-        math.cos(lat_tilt) * math.sin(cam_lat) - math.sin(lat_tilt) * math.cos(cam_lat) * math.cos(cam_lon)
-    )
+        dots.append(
+            f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{dot_r:.2f}" '
+            f'fill="{color}" fill-opacity="{opacity:.2f}"{pulse} />'
+        )
 
     return f"""
-    <!-- Outer orbital dashed rings -->
+    <!-- Outer orbital dashed rings framing the halftone portrait -->
     <g class="orbit-spin-slow" style="transform-origin:{cx}px {cy}px">
-      <circle cx="{cx}" cy="{cy}" r="{radius + 26}" fill="none" stroke="{THEME['accent_coral']}" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="4 8" />
+      <circle cx="{cx}" cy="{cy}" r="{radius + 22}" fill="none" stroke="{THEME['accent_coral']}" stroke-opacity="0.28" stroke-width="1.1" stroke-dasharray="5 8" />
     </g>
     <g class="orbit-spin-rev" style="transform-origin:{cx}px {cy}px">
-      <circle cx="{cx}" cy="{cy}" r="{radius + 46}" fill="none" stroke="{THEME['accent_cyan']}" stroke-opacity="0.12" stroke-width="1" stroke-dasharray="2 12" />
-      <circle cx="{cx + radius + 46}" cy="{cy}" r="2.6" fill="{THEME['accent_cyan']}" fill-opacity="0.85" />
+      <circle cx="{cx}" cy="{cy}" r="{radius + 38}" fill="none" stroke="{THEME['accent_cyan']}" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="2 12" />
+      <circle cx="{cx + radius + 38}" cy="{cy}" r="3" fill="{THEME['accent_cyan']}" fill-opacity="0.9" />
+      <circle cx="{cx - radius - 38}" cy="{cy}" r="2.6" fill="#ff7a3d" fill-opacity="0.88" />
     </g>
-    <circle cx="{cx}" cy="{cy}" r="{radius + 2}" fill="none" stroke="#2c354c" stroke-opacity="0.55" stroke-width="1" />
-    <ellipse cx="{cx}" cy="{cy}" rx="{radius}" ry="{radius * 0.36:.1f}" fill="none" stroke="#ff5442" stroke-opacity="0.14" stroke-width="1" stroke-dasharray="3 6" />
-    <ellipse cx="{cx}" cy="{cy}" rx="{radius * 0.56:.1f}" ry="{radius}" fill="none" stroke="#00d8d6" stroke-opacity="0.10" stroke-width="1" stroke-dasharray="3 7" />
+    <circle cx="{cx}" cy="{cy}" r="{radius + 5}" fill="none" stroke="#2c354c" stroke-opacity="0.6" stroke-width="1.1" />
 
-    <!-- Soft glowing core behind sphere -->
+    <!-- Soft dual-tone glow behind portrait -->
     <circle cx="{cx}" cy="{cy}" r="{radius}" fill="url(#globe-glow)" />
 
-    <!-- Halftone continent dots -->
-    <g class="globe-float">
+    <!-- Real GitHub Avatar drawn in Orange & Blue Halftone Dots -->
+    <g class="globe-float avatar-reveal">
       {"".join(dots)}
     </g>
-
-    <!-- Active Cameroon beacon ping -->
-    <circle cx="{hub_x:.1f}" cy="{hub_y:.1f}" r="3.8" fill="{THEME['accent_coral']}" />
-    <circle cx="{hub_x:.1f}" cy="{hub_y:.1f}" r="3.8" fill="none" stroke="{THEME['accent_coral']}" stroke-width="1.5">
-      <animate attributeName="r" values="4;22" dur="2.6s" repeatCount="indefinite" />
-      <animate attributeName="opacity" values="0.9;0" dur="2.6s" repeatCount="indefinite" />
-    </circle>
-    <circle cx="{hub_x:.1f}" cy="{hub_y:.1f}" r="3.8" fill="none" stroke="{THEME['accent_cyan']}" stroke-width="1.2">
-      <animate attributeName="r" values="4;30" dur="2.6s" begin="1.1s" repeatCount="indefinite" />
-      <animate attributeName="opacity" values="0.7;0" dur="2.6s" begin="1.1s" repeatCount="indefinite" />
-    </circle>
     """
 
 
@@ -156,7 +107,7 @@ def generate() -> Path:
         stagger_step=0.038,
     )
 
-    globe_svg = _build_dotted_globe(cx=852, cy=246, radius=164)
+    globe_svg = _build_avatar_halftone(cx=852, cy=246, radius=166)
 
     metrics = [
         ("REPOSITORIES", str(stats["public_repos"])),
@@ -266,6 +217,16 @@ def generate() -> Path:
       }}
       .globe-float {{
         animation: floatSoft 7s ease-in-out infinite;
+      }}
+      @keyframes avatarBoot {{
+        0% {{ opacity: 0; transform: scale(0.92); }}
+        100% {{ opacity: 1; transform: scale(1); }}
+      }}
+      .avatar-reveal {{
+        opacity: 0;
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: avatarBoot 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards, floatSoft 7s ease-in-out 1.3s infinite;
       }}
       .dot-blink {{
         animation: dotPulse 2.8s ease-in-out infinite;
